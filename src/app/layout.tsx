@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import FitlogProvider from "@/context/FitlogContext";
 import { Toaster } from "react-hot-toast";
+import Footer from "@/components/shared/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           {children}
         </FitlogProvider>
+        <Footer/>
         <Toaster position="top-right" toastOptions={
           {
             style: {
