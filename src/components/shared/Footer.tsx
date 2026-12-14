@@ -7,21 +7,39 @@ const Footer = () => {
     return (
         
             
-      <footer className="border-t border-[#242731] bg-[#0e1014]">
-        <hr />
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
-            <Image src={logo} alt="FITLOG" />
-            <p>FITLOG</p>
-          </Link>
 
-          <p className="text-[9px] text-[#777c88]">
-            © 2026 FitLog — Workout Library. Train hard, log honest.
-          </p>
-        </div>
-      </footer> 
+    <footer className="border-t border-[#1c1d21] bg-[#090a0d]">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+
         
-    );
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-white"
+        >
+          <Image
+            src={logo}
+            alt="FITLOG"
+            width={16}
+            height={16}
+            className="h-3 w-3 object-contain"
+          />
+          <span className="text-xs font-extrabold tracking-wide">
+            FITLOG
+          </span>
+        </Link>
+
+       
+        <p className="text-[10px] text-[#777c88]">
+          © 2026 FitLog — Workout Library. Train hard, log honest.
+        </p>
+
+      </div>
+    </footer>
+
+    
+  );
 };
 
 export default Footer;
+
+        

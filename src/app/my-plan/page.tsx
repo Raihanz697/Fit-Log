@@ -95,8 +95,8 @@ const MyPlanPage = () => {
 
   return (
     <section className="container mx-auto">
-    <main className="flex flex-1 flex-col bg-[#0b0c0f] text-white">
-      <div className="mx-auto w-full max-w-7xl flex-1 px-5 pb-10 pt-8 sm:px-8">
+      <main className="min-h-screen w-full bg-[#0b0c0f] text-white">
+      <div className="mx-auto w-full max-w-5xl flex-1 px-5 pb-10 pt-8 sm:px-8">
         {/* Heading */}
         <header className="mb-6">
           <p className="mb-2 text-[10px] font-medium tracking-wide text-[#777c88]">
