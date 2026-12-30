@@ -14,9 +14,12 @@ const Banner = () => {
                     <p className='text-[#9CA3AF] mt-4'>
                         FitLog is a dark, no-nonsense gym companion: pick a lift, lock it into today's plan, and watch the week's work add up.
                     </p>
-                    <button className='btn bg-[#C2F800] text-black px-6 py-3 mt-6 rounded-lg hover:bg-[#A7D600]'>
-                        BROWSE WORKOUTS
-                    </button>
+                    <a
+  href="#library"
+  className="btn bg-[#C2F800] text-black px-6 py-3 mt-6 rounded-lg hover:bg-[#A7D600]"
+>
+  BROWSE WORKOUTS
+</a>
                 </div>
                 <div className='flex justify-end'>
                     <Image src={bannerImg} alt="Workout Image" className='w-3/4' />

@@ -1,24 +1,33 @@
 "use client";
-import { FitlogContext } from '@/context/FitlogContext';
-import { IFitlog } from '@/types/work.typs';
-import React, { useContext } from 'react';
+
+import { FitlogContext } from "@/context/FitlogContext";
+import { IFitlog } from "@/types/work.typs";
+import React, { useContext } from "react";
+import toast from "react-hot-toast";
 
 const SavelaterButton = ({ fitlog }: { fitlog: IFitlog }) => {
-    const { savedWorkouts, setSavedWorkouts } = useContext(FitlogContext)
+  const { savedWorkouts, setSavedWorkouts } = useContext(FitlogContext);
 
+  const handleSaveLater = () => {
+    const alreadySaved = savedWorkouts.some((item) => item.id === fitlog.id);
 
-    const fitlogsProvider = useContext(FitlogContext)
-
-    const handleSaveLater = () => {
-        console.log("save later oise", fitlog);
-
-        setSavedWorkouts([...savedWorkouts, fitlog])
+    if (alreadySaved) {
+      toast.error("Already saved!");
+      return;
     }
-    return (
-        <button className="rounded-lg border border-[#3a3f49] bg-transparent px-5 py-3 text-sm text-gray-200 hover:bg-[#181b22]  " onClick={() => handleSaveLater()}>
-            Save for later
-        </button>
-    );
+
+    setSavedWorkouts((prev) => [...prev, fitlog]);
+    toast.success("Saved for later!");
+  };
+
+  return (
+    <button
+      onClick={handleSaveLater}
+      className="rounded-lg border border-[#3a3f49] bg-transparent px-5 py-3 text-sm text-gray-200 hover:bg-[#181b22]"
+    >
+      Save for later
+    </button>
+  );
 };
 
 export default SavelaterButton;

@@ -15,7 +15,7 @@ const Fitlog = async () => {
     const fitlogsData = await getFitlogs();
 
     return (
-        <section className="container mx-auto my-[70px] px-4">
+        <section id="library" className="container mx-auto my-[70px] px-4">
 
             {/* Section Heading */}
             <div className="mb-8 text-left">

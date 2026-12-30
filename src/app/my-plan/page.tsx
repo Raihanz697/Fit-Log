@@ -1,4 +1,3 @@
-
 "use client";
 
 import { FitlogContext } from "@/context/FitlogContext";
@@ -96,235 +95,233 @@ const MyPlanPage = () => {
   return (
     <section className="container mx-auto">
       <main className="min-h-screen w-full bg-[#0b0c0f] text-white">
-      <div className="mx-auto w-full max-w-5xl flex-1 px-5 pb-10 pt-8 sm:px-8">
-        {/* Heading */}
-        <header className="mb-6">
-          <p className="mb-2 text-[10px] font-medium tracking-wide text-[#777c88]">
-            My Plan: {isTodayTab ? "Today's Plan" : "Saved"}
-          </p>
-
-          <h1 className="font-[var(--font-geist-sans)] text-2xl font-black tracking-tight">
-            MY PLAN
-          </h1>
-
-          <p className="mt-1 text-xs text-[#858995]">
-            Cap of five lifts for today. Finish them, then load more.
-          </p>
-        </header>
-
-        {/* Metrics */}
-        <section className="mb-6 grid grid-cols-3 rounded-xl border border-[#242731] bg-[#14161d] px-4 py-5 sm:px-5">
-          <Metric label="Exercises" value={todayWorkouts.length} />
-
-          <Metric label="Minutes" value={totalMinutes} />
-
-          <Metric label="Calories" value={totalCalories} />
-        </section>
-
-        {/* Tabs + Sort */}
-        <section className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-[#242731] bg-[#14161d] p-1">
-            <button
-              onClick={() => setActiveTab("today")}
-              className={`rounded-lg px-3 py-2 text-[11px] font-semibold transition ${
-                isTodayTab
-                  ? "bg-[#252832] text-white"
-                  : "text-[#858995] hover:text-white"
-              }`}
-            >
-              Today&apos;s Plan
-              <span className="ml-1.5 text-[#ccff00]">
-                {todayWorkouts.length}
-              </span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("saved")}
-              className={`rounded-lg px-3 py-2 text-[11px] font-semibold transition ${
-                !isTodayTab
-                  ? "bg-[#252832] text-white"
-                  : "text-[#858995] hover:text-white"
-              }`}
-            >
-              Saved
-              <span className="ml-1.5 text-[#858995]">
-                {savedWorkouts.length}
-              </span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <ArrowUpDown size={12} className="text-[#858995]" />
-            <label
-              htmlFor="sort-workouts"
-              className="text-[10px] text-[#858995]"
-            >
-              Sort By
-            </label>
-
-            <div className="relative">
-              <select
-                id="sort-workouts"
-                value={sortBy}
-                onChange={(event) =>
-                  setSortBy(event.target.value as SortKey)
-                }
-                className="appearance-none rounded-lg border border-[#292c35] bg-[#14161d] py-2 pl-3 pr-8 text-[10px] text-white outline-none focus:border-[#ccff00]"
-              >
-                <option value="duration">Duration</option>
-                <option value="caloriesBurned">Calories</option>
-                <option value="rating">Rating</option>
-              </select>
-
-              <ChevronDown
-                size={12}
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#858995]"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Workout list */}
-        {workouts.length === 0 ? (
-          <section className="flex min-h-[270px] flex-col items-center justify-center rounded-xl border border-[#242731] bg-[#14161d] px-5 text-center">
-            <Dumbbell size={30} className="mb-4 text-[#ccff00]" />
-
-            <h2 className="text-lg font-black tracking-wide">
-              NOTHING HERE YET
-            </h2>
-
-            <p className="mt-2 max-w-sm text-xs leading-5 text-[#858995]">
-              {isTodayTab
-                ? "Browse the library and add a lift to get today moving."
-                : "Save a workout for later and it will appear here."}
+        <div className="mx-auto w-full max-w-5xl flex-1 px-5 pb-10 pt-8 sm:px-8">
+          {/* Heading */}
+          <header className="mb-8">
+            <p className="mb-2 text-xs font-medium tracking-wide text-[#777c88]">
+              My Plan: {isTodayTab ? "Today's Plan" : "Saved"}
             </p>
 
-            <Link
-              href="/workouts"
-              className="mt-5 rounded-lg bg-[#ccff00] px-4 py-2.5 text-xs font-bold text-black transition hover:bg-[#dcff55]"
-            >
-              Go to workouts
-            </Link>
+            <h1 className="font-[var(--font-geist-sans)] text-3xl font-black tracking-tight sm:text-4xl">
+              MY PLAN
+            </h1>
+
+            <p className="mt-2 text-sm text-[#858995] sm:text-base">
+              Cap of five lifts for today. Finish them, then load more.
+            </p>
+          </header>
+
+          {/* Metrics */}
+          <section className="mb-8 grid grid-cols-3 rounded-xl border border-[#242731] bg-[#14161d] px-4 py-6 sm:px-6">
+            <Metric label="Exercises" value={todayWorkouts.length} />
+
+            <Metric label="Minutes" value={totalMinutes} />
+
+            <Metric label="Calories" value={totalCalories} />
           </section>
-        ) : (
-          <section className="space-y-3">
-            {workouts.map((workout) => {
-              const isDone =
-                isTodayTab && completedIds.includes(workout.id);
 
-              return (
-                <article
-                  key={workout.id}
-                  className={`flex flex-col gap-4 rounded-xl border bg-[#14161d] p-3 transition sm:flex-row sm:items-center ${
-                    isDone
-                      ? "border-[#ccff00]/30"
-                      : "border-[#242731] hover:border-[#343945]"
-                  }`}
+          {/* Tabs + Sort */}
+          <section className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="inline-flex rounded-xl border border-[#242731] bg-[#14161d] p-1">
+              <button
+                onClick={() => setActiveTab("today")}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                  isTodayTab
+                    ? "bg-[#252832] text-white"
+                    : "text-[#858995] hover:text-white"
+                }`}
+              >
+                Today&apos;s Plan
+                <span className="ml-2 text-[#ccff00]">
+                  {todayWorkouts.length}
+                </span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab("saved")}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                  !isTodayTab
+                    ? "bg-[#252832] text-white"
+                    : "text-[#858995] hover:text-white"
+                }`}
+              >
+                Saved
+                <span className="ml-2 text-[#858995]">
+                  {savedWorkouts.length}
+                </span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <ArrowUpDown size={15} className="text-[#858995]" />
+              <label
+                htmlFor="sort-workouts"
+                className="text-sm text-[#858995]"
+              >
+                Sort By
+              </label>
+
+              <div className="relative">
+                <select
+                  id="sort-workouts"
+                  value={sortBy}
+                  onChange={(event) =>
+                    setSortBy(event.target.value as SortKey)
+                  }
+                  className="appearance-none rounded-lg border border-[#292c35] bg-[#14161d] py-2 pl-3.5 pr-9 text-sm text-white outline-none focus:border-[#ccff00]"
                 >
-                  {/* Image */}
-                  <Link
-                    href={`/workouts/${workout.id}`}
-                    className="relative h-28 w-full shrink-0 overflow-hidden rounded-lg bg-[#20232b] sm:h-[60px] sm:w-[106px]"
+                  <option value="duration">Duration</option>
+                  <option value="caloriesBurned">Calories</option>
+                  <option value="rating">Rating</option>
+                </select>
+
+                <ChevronDown
+                  size={15}
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#858995]"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Workout list */}
+          {workouts.length === 0 ? (
+            <section className="flex min-h-[290px] flex-col items-center justify-center rounded-xl border border-[#242731] bg-[#14161d] px-5 text-center">
+              <Dumbbell size={36} className="mb-4 text-[#ccff00]" />
+
+              <h2 className="text-xl font-black tracking-wide sm:text-2xl">
+                NOTHING HERE YET
+              </h2>
+
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#858995]">
+                {isTodayTab
+                  ? "Browse the library and add a lift to get today moving."
+                  : "Save a workout for later and it will appear here."}
+              </p>
+
+              <Link
+                href="/"
+                className="mt-6 rounded-lg bg-[#ccff00] px-5 py-2.5 text-sm font-bold text-black transition hover:bg-[#dcff55]"
+              >
+                Go to workouts
+              </Link>
+            </section>
+          ) : (
+            <section className="space-y-4">
+              {workouts.map((workout) => {
+                const isDone =
+                  isTodayTab && completedIds.includes(workout.id);
+
+                return (
+                  <article
+                    key={workout.id}
+                    className={`flex flex-col gap-4 rounded-xl border bg-[#14161d] p-4 transition sm:flex-row sm:items-center ${
+                      isDone
+                        ? "border-[#ccff00]/30"
+                        : "border-[#242731] hover:border-[#343945]"
+                    }`}
                   >
-                    <Image
-                      src={workout.image}
-                      alt={workout.name}
-                      width={300}
-                      height={180}
-                      className="h-full w-full object-cover"
-                    />
-                  </Link>
-
-                  {/* Details */}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/workouts/${workout.id}`}
-                        className="text-xs font-black uppercase tracking-wide hover:text-[#ccff00]"
-                      >
-                        {workout.name}
-                      </Link>
-
-                      {isDone && (
-                        <span className="rounded-full bg-[#ccff00]/10 px-2 py-0.5 text-[9px] font-bold text-[#ccff00]">
-                          DONE
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="mt-1 truncate text-[10px] text-[#858995]">
-                      {workout.equipment}
-                    </p>
-
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-[#a3a6af]">
-                      <span className="flex items-center gap-1">
-                        <Clock3 size={11} className="text-[#ccff00]" />
-                        {workout.duration} min
-                      </span>
-
-                      <span className="flex items-center gap-1">
-                        <Flame size={11} className="text-[#ccff00]" />
-                        {workout.caloriesBurned} kcal
-                      </span>
-
-                      <span className="flex items-center gap-1">
-                        <Star size={11} className="text-[#ccff00]" />
-                        {workout.rating}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="flex shrink-0 items-center gap-2 sm:justify-end">
+                    {/* Image */}
                     <Link
                       href={`/workouts/${workout.id}`}
-                      className="rounded-full border border-[#353945] px-3 py-2 text-[10px] text-white transition hover:border-[#ccff00]"
+                      className="relative h-32 w-full shrink-0 overflow-hidden rounded-lg bg-[#20232b] sm:h-[76px] sm:w-[120px]"
                     >
-                      View Details
+                      <Image
+                        src={workout.image}
+                        alt={workout.name}
+                        width={300}
+                        height={180}
+                        className="h-full w-full object-cover"
+                      />
                     </Link>
 
-                    {isTodayTab ? (
-                      <button
-                        onClick={() => markAsDone(workout.id)}
-                        disabled={Boolean(isDone)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#ccff00] px-3 py-2 text-[10px] font-bold text-black transition hover:bg-[#ddff55] disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Check size={12} />
-                        {isDone ? "Done" : "Mark as Done"}
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => addToPlan(workout)}
-                        disabled={
-                          todayWorkouts.length >= 5 ||
-                          todayWorkouts.some(
-                            (item) => item.id === workout.id
-                          )
-                        }
-                        className="rounded-full bg-[#ccff00] px-3 py-2 text-[10px] font-bold text-black transition hover:bg-[#ddff55] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        Add to Plan
-                      </button>
-                    )}
+                    {/* Details */}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/workouts/${workout.id}`}
+                          className="text-base font-black uppercase tracking-wide hover:text-[#ccff00] sm:text-lg"
+                        >
+                          {workout.name}
+                        </Link>
 
-                    <button
-                      onClick={() => removeWorkout(workout.id)}
-                      aria-label={`Remove ${workout.name}`}
-                      title="Remove workout"
-                      className="rounded-full p-2 text-[#777c88] transition hover:bg-red-400/10 hover:text-red-400"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </section>
-        )}
-      </div>
+                        {isDone && (
+                          <span className="rounded-full bg-[#ccff00]/10 px-2.5 py-0.5 text-xs font-bold text-[#ccff00]">
+                            DONE
+                          </span>
+                        )}
+                      </div>
 
-      
-    </main>
+                      <p className="mt-1 truncate text-sm text-[#858995]">
+                        {workout.equipment}
+                      </p>
+
+                      <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-[#a3a6af] sm:text-sm">
+                        <span className="flex items-center gap-1.5">
+                          <Clock3 size={14} className="text-[#ccff00]" />
+                          {workout.duration} min
+                        </span>
+
+                        <span className="flex items-center gap-1.5">
+                          <Flame size={14} className="text-[#ccff00]" />
+                          {workout.caloriesBurned} kcal
+                        </span>
+
+                        <span className="flex items-center gap-1.5">
+                          <Star size={14} className="text-[#ccff00]" />
+                          {workout.rating}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex shrink-0 items-center gap-2.5 sm:justify-end">
+                      <Link
+                        href={`/workouts/${workout.id}`}
+                        className="rounded-full border border-[#353945] px-4 py-2 text-xs text-white transition hover:border-[#ccff00] sm:text-sm"
+                      >
+                        View Details
+                      </Link>
+
+                      {isTodayTab ? (
+                        <button
+                          onClick={() => markAsDone(workout.id)}
+                          disabled={Boolean(isDone)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#ccff00] px-4 py-2 text-xs font-bold text-black transition hover:bg-[#ddff55] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+                        >
+                          <Check size={14} />
+                          {isDone ? "Done" : "Mark as Done"}
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => addToPlan(workout)}
+                          disabled={
+                            todayWorkouts.length >= 5 ||
+                            todayWorkouts.some(
+                              (item) => item.id === workout.id
+                            )
+                          }
+                          className="rounded-full bg-[#ccff00] px-4 py-2 text-xs font-bold text-black transition hover:bg-[#ddff55] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                        >
+                          Add to Plan
+                        </button>
+                      )}
+
+                      <button
+                        onClick={() => removeWorkout(workout.id)}
+                        aria-label={`Remove ${workout.name}`}
+                        title="Remove workout"
+                        className="rounded-full p-2 text-[#777c88] transition hover:bg-red-400/10 hover:text-red-400"
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </section>
+          )}
+        </div>
+      </main>
     </section>
   );
 };
@@ -332,8 +329,8 @@ const MyPlanPage = () => {
 function Metric({ label, value }: { label: string; value: number }) {
   return (
     <div className="min-w-0 px-1 sm:px-5">
-      <p className="mb-1.5 text-[10px] text-[#858995]">{label}</p>
-      <p className="text-2xl font-black leading-none tracking-tight text-white sm:text-3xl">
+      <p className="mb-1.5 text-xs text-[#858995] sm:text-sm">{label}</p>
+      <p className="text-3xl font-black leading-none tracking-tight text-white sm:text-4xl">
         {value}
       </p>
     </div>
