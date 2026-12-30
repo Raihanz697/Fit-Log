@@ -3,6 +3,7 @@ import TodaysPlanButton from '@/components/workoutDetails/TodaysPlanButton';
 import { IFitlog } from '@/types/work.typs';
 import Image from 'next/image';
 import React from 'react';
+import { notFound } from 'next/navigation';
 
 
 interface IWorkoutDetailsPageProps {
@@ -12,7 +13,12 @@ interface IWorkoutDetailsPageProps {
 }
 
 const getFitlogs = async () => {
-    const response = await fetch("http://localhost:3000/fitlogData.json");
+    const response = await fetch(
+        "https://api.abcz.workers.dev/api/fitlog",
+        {
+            cache: "no-store",
+        }
+    );
     const data = await response.json();
     return data;
 };
@@ -20,7 +26,13 @@ const getFitlogs = async () => {
 const WorkoutDetailsPage = async ({ params }: IWorkoutDetailsPageProps) => {
     const { id } = await params;
     const fitlogsData = await getFitlogs();
-    const fitlog = fitlogsData.find((fitlog: IFitlog) => String(fitlog.id) == String(id)) as IFitlog;
+    const fitlog = fitlogsData.find(
+    (workout: IFitlog) => String(workout.id) === String(id)
+);
+
+if (!fitlog) {
+    notFound();
+}
 
     console.log(fitlog, 'fitlog');
     return (
