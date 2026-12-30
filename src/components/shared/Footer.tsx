@@ -5,11 +5,10 @@ import Image from "next/image";
 
 const Footer = () => {
     return (
-        
-            
-
-    <footer className="border-t border-[#1c1d21] bg-[#090a0d]">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+     <section className="container mx-auto"> 
+    <footer className="flex min-h-[70px] items-center justify-between
+    border-t border-[#1c1d21] bg-[#090a0d] px-5">
+      {/* <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-5"> */}
 
         
         <Link
@@ -33,8 +32,9 @@ const Footer = () => {
           © 2026 FitLog — Workout Library. Train hard, log honest.
         </p>
 
-      </div>
+      {/* </div> */}
     </footer>
+    </section>
 
     
   );
