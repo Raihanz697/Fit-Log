@@ -65,7 +65,7 @@ if (!fitlog) {
 
                     {/* Muscle Groups */}
                     <div className="mt-4 flex flex-wrap gap-2">
-                        {fitlog.muscleGroups.map((muscle) => (
+                        {fitlog.muscleGroups.map((muscle: string) => (
                             <span
                                 key={muscle}
                                 className="rounded-full bg-[#baff00] px-4 py-1 text-sm font-semibold text-black"
