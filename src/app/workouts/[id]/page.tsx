@@ -164,7 +164,7 @@ if (!fitlog) {
                         </h3>
 
                         <ol className="mt-4 space-y-3">
-                            {fitlog.instructions.map((instruction, index) => (
+                            {fitlog.instructions.map((instruction: string, index: number) => (
                                 <li
                                     key={index}
                                     className="flex gap-3 text-sm leading-6 text-gray-300"
