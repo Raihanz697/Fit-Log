@@ -1,6 +1,6 @@
 # FitLog — Workout Library & Daily Planner
 
-#live: 
+#live: https://fit-log-lac-six.vercel.app/
 
 A dark, no-nonsense gym companion built with Next.js App Router. Browse a curated library of strength exercises, lock up to five lifts into your daily workout plan, save workouts for later, and track your session metrics in real time.
 
